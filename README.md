@@ -1,77 +1,69 @@
-# Telegram Бот для Яндекс.Музыки
+# MusicTG
 
-Telegram-бот, который принимает ссылку на трек в Яндекс.Музыке и возвращает информацию о нём (название, артист, длительность).
+Telegram-бот принимает ссылку на трек Яндекс Музыки и возвращает название, исполнителя и длительность. Метаданные извлекаются из HTML-страницы трека.
 
 ## Возможности
 
-- Парсинг ссылок на треки из Яндекс.Музыки
-- Получение информации о треке: название, артист, длительность
-- Поддержка Docker для развертывания
+- Приём ссылок вида `music.yandex.ru/album/.../track/...` и `music.yandex.com/album/.../track/...`.
+- Извлечение метаданных из JSON-LD и Open Graph.
+- Асинхронная обработка сообщений через aiogram.
+- Локальный запуск и сборка Docker-образа.
 
-## Установка и запуск
+## Стек
 
-### Локальный запуск
+- Python 3.11
+- aiogram 3
+- aiohttp
+- Beautiful Soup и lxml
+- python-dotenv
+- Docker
 
-1. Клонируйте репозиторий
-2. Установите зависимости:
+## Быстрый старт
+
 ```bash
+git clone https://github.com/VernaculusF/MusicTG.git
+cd MusicTG
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-3. Создайте файл `.env` на основе `.env.example`:
-```bash
 cp .env.example .env
 ```
 
-4. Получите токен бота у [@BotFather](https://t.me/BotFather) в Telegram и добавьте его в `.env`:
-```
+Укажите токен Telegram-бота в `.env`:
+
+```dotenv
 BOT_TOKEN=your_telegram_bot_token_here
 ```
 
-5. Запустите бота:
+Запустите бота:
+
 ```bash
 python bot.py
 ```
 
-### Запуск через Docker
+Запуск в Docker:
 
-1. Соберите образ:
 ```bash
 docker build -t music-tg-bot .
+docker run --env-file .env music-tg-bot
 ```
-
-2. Запустите контейнер:
-```bash
-docker run -e BOT_TOKEN=your_telegram_bot_token_here music-tg-bot
-```
-
-### Важно
-
-⚠️ Бот должен быть запущен на сервере с доступом к Яндекс.Музыке (территория РФ). При запуске из-за рубежа Яндекс.Музыка будет блокировать запросы.
-
-## Использование
-
-1. Найдите вашего бота в Telegram
-2. Отправьте команду `/start`
-3. Отправьте ссылку на трек из Яндекс.Музыки (например: `https://music.yandex.ru/album/12345/track/67890`)
-4. Получите информацию о треке
-
-## Технологии
-
-- Python 3.11
-- aiogram 3.4.1
-- aiohttp
-- BeautifulSoup4
-- Docker
 
 ## Структура проекта
 
+```text
+bot.py             обработчики Telegram и парсинг метаданных
+requirements.txt   зависимости Python
+Dockerfile         сборка контейнера
+.env.example       пример переменных окружения
+docs/              дополнительные материалы
 ```
-.
-├── bot.py              # Основной файл бота
-├── requirements.txt    # Зависимости Python
-├── Dockerfile         # Docker конфигурация
-├── .env.example       # Пример файла с переменными окружения
-├── .gitignore        # Игнорируемые файлы
-└── README.md         # Документация
-```
+
+## Ограничения
+
+- Парсинг зависит от HTML, JSON-LD и Open Graph Яндекс Музыки и может перестать работать после изменения страницы.
+- Доступ к Яндекс Музыке может зависеть от региона и сетевого окружения сервера.
+- Бот не загружает и не передаёт аудиофайлы.
+
+## Лицензия
+
+MIT
