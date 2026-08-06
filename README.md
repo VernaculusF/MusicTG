@@ -1,24 +1,24 @@
 # MusicTG
 
-Telegram-бот принимает ссылку на трек Яндекс Музыки и возвращает название, исполнителя и длительность. Метаданные извлекаются из HTML-страницы трека.
+A Telegram bot that accepts a Yandex Music track URL and returns the track title, artist, and duration. It extracts metadata from the track's HTML page.
 
-## Возможности
+## Features
 
-- Приём ссылок вида `music.yandex.ru/album/.../track/...` и `music.yandex.com/album/.../track/...`.
-- Извлечение метаданных из JSON-LD и Open Graph.
-- Асинхронная обработка сообщений через aiogram.
-- Локальный запуск и сборка Docker-образа.
+- Accepts `music.yandex.ru/album/.../track/...` and `music.yandex.com/album/.../track/...` URLs.
+- Extracts metadata from JSON-LD and Open Graph fields.
+- Processes messages asynchronously with aiogram.
+- Supports local execution and Docker image builds.
 
-## Стек
+## Stack
 
 - Python 3.11
 - aiogram 3
 - aiohttp
-- Beautiful Soup и lxml
+- Beautiful Soup and lxml
 - python-dotenv
 - Docker
 
-## Быстрый старт
+## Quick start
 
 ```bash
 git clone https://github.com/VernaculusF/MusicTG.git
@@ -29,41 +29,40 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Укажите токен Telegram-бота в `.env`:
+Set the Telegram bot token in `.env`:
 
 ```dotenv
 BOT_TOKEN=your_telegram_bot_token_here
 ```
 
-Запустите бота:
+Run the bot:
 
 ```bash
 python bot.py
 ```
 
-Запуск в Docker:
+Run it in Docker:
 
 ```bash
 docker build -t music-tg-bot .
 docker run --env-file .env music-tg-bot
 ```
 
-## Структура проекта
+## Project structure
 
 ```text
-bot.py             обработчики Telegram и парсинг метаданных
-requirements.txt   зависимости Python
-Dockerfile         сборка контейнера
-.env.example       пример переменных окружения
-docs/              дополнительные материалы
+bot.py             Telegram handlers and metadata parsing
+requirements.txt   Python dependencies
+Dockerfile         Container image definition
+.env.example       Environment variable template
 ```
 
-## Ограничения
+## Limitations
 
-- Парсинг зависит от HTML, JSON-LD и Open Graph Яндекс Музыки и может перестать работать после изменения страницы.
-- Доступ к Яндекс Музыке может зависеть от региона и сетевого окружения сервера.
-- Бот не загружает и не передаёт аудиофайлы.
+- Parsing depends on Yandex Music HTML, JSON-LD, and Open Graph fields and may fail after page changes.
+- Yandex Music availability may depend on the server's region and network environment.
+- The bot does not download or transfer audio files.
 
-## Лицензия
+## License
 
 MIT
